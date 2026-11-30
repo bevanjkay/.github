@@ -34,7 +34,7 @@ ecosystems:
     directories:
       - /
       - /**/*
-    ignore: &datastore-majors
+    ignore: &docker-holds
       - dependency-name: "*postgres"
         reason: |-
           Datastore majors are migrations, not version bumps. Postgres needs a
@@ -56,13 +56,21 @@ ecosystems:
       - dependency-name: "*mysql"
         update-types:
           - version-update:semver-major
+      - dependency-name: node
+        reason: |-
+          Odd-numbered Node majors never reach LTS and go end-of-life after six
+          months. Node 25 also dropped corepack. Wait for the next even major.
+        versions:
+          - ">=25, <26"
+          - ">=27, <28"
+          - ">=29, <30"
 
   - package-ecosystem: docker-compose
     group: docker-compose-dependencies
     directories:
       - /
       - /**/*
-    ignore: *datastore-majors
+    ignore: *docker-holds
 
   - package-ecosystem: pip
     group: pip-dependencies
