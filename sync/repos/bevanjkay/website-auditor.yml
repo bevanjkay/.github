@@ -1,0 +1,19 @@
+schema: 1
+
+# Overrides for bevanjkay/website-auditor. Everything not named here comes
+# from sync/defaults.yml.
+dependabot:
+  npm:
+    ignore:
+      - dependency-name: h3
+        reason: |-
+          Nuxt 4 still runs on h3 1, and the server routes import h3 directly.
+          Move to h3 2 with Nuxt, by hand.
+        update-types:
+          - version-update:semver-major
+      - dependency-name: lighthouse
+        reason: |-
+          13.6.0 pulls chromium-bidi builds published without provenance, which
+          `trustPolicy: no-downgrade` refuses. Lift once that is settled.
+        versions:
+          - ">=13.6.0"
