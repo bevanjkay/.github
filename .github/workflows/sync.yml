@@ -116,6 +116,8 @@ jobs:
             repo: focus-up
           - owner: youthalivevictoria
             repo: vps-server
+          - owner: youthalivevictoria
+            repo: 2026-impact-report
       fail-fast: false
     steps:
       - name: Clone source repository
