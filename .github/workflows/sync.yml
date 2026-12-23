@@ -47,6 +47,8 @@ jobs:
           - owner: bevanjkay
             repo: n8n-kaynas
           - owner: bevanjkay
+            repo: otto-dashboard
+          - owner: bevanjkay
             repo: pake-builder
           - owner: bevanjkay
             repo: personal-website
